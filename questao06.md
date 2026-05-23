@@ -280,3 +280,14 @@ module "ledger_backups_bucket" {
 | bucket_arn | ARN do bucket |
 | bucket_id | ID do bucket |
 | bucket_regional_domain_name | Domínio regional do bucket |
+
+
+## Justificativa
+
+O componente **Context** aparece ao definir o cenário corporativo de IaC, incluindo padrões obrigatórios da empresa como uso de tags (`Owner`, `CostCenter`, `Environment`), prefixo `hvt-`, criptografia, versionamento, logging e bloqueio de acesso público em buckets S3.  
+
+O componente **Action** aparece ao solicitar explicitamente a criação de um módulo Terraform reutilizável contendo os arquivos `main.tf`, `variables.tf`, `outputs.tf`, `README.md` e `examples/basic/main.tf`, além da implementação de boas práticas de segurança e padronização.  
+
+O componente **Result** aparece ao definir como a resposta deve ser entregue: estrutura de diretórios, arquivos completos em Markdown, explicações das decisões técnicas e aderência ao padrão interno da empresa.  
+
+O componente **Example** aparece ao fornecer o módulo de VPC existente como referência de estilo, demonstrando o padrão esperado de uso de `locals.common_tags`, `merge()` e nomenclatura padronizada dos recursos Terraform. :contentReference[oaicite:0]{index=0}
