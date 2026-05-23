@@ -357,19 +357,93 @@ O scaling emergencial deve ser considerado apenas se, após rollback, a pressão
 
 ## Justificativa
 
+### Por que o framework C-A-R-E foi escolhido
+
 O framework **C-A-R-E** foi escolhido porque este cenário exige:
 
-Grande volume de contexto técnico;
-Correlação de múltiplas evidências;
-Comparação entre hipóteses operacionais;
-Resultado orientado à decisão executiva rápida.
+- Grande volume de contexto técnico;
+- Correlação de múltiplas evidências;
+- Comparação entre hipóteses operacionais;
+- Resultado orientado à decisão executiva rápida.
 
 O incidente envolve deploy recente, métricas, logs, saturação de pool, HPA no limite e RDS próximo do máximo de conexões. O framework permite organizar claramente:
 
+| Componente | Aplicação no prompt |
+|---|---|
+| Context | Incidente em produção, deploy recente, métricas Beacon, logs, estado do Reactor e cluster. |
+| Action | Correlacionar deploy, pool de conexões, timeout, HPA, backlog e comparar rollback vs scaling. |
+| Result | Estrutura final do postmortem técnico e decisão operacional recomendada. |
+| Example | Modelo de saída esperado para manter clareza e profundidade técnica. |
 
-| Componente | Aplicação no prompt                                                                           |
-| ---------- | --------------------------------------------------------------------------------------------- |
-| Context    | Incidente em produção, deploy recente, métricas Beacon, logs, estado do Reactor e cluster.    |
-| Action     | Correlacionar deploy, pool de conexões, timeout, HPA, backlog e comparar rollback vs scaling. |
-| Result     | Estrutura final do postmortem técnico e decisão operacional recomendada.                      |
-| Example    | Modelo de saída esperado para manter clareza e profundidade técnica.                          |
+---
+
+### Comparação com R-T-F
+
+O framework **R-T-F** também poderia ser utilizado neste cenário.
+
+| Critério | Ganho | Perda |
+|---|---|---|
+| Role | Boa definição do papel da IA como Staff SRE ou Incident Commander | Menor foco em contexto técnico detalhado |
+| Task | Explica claramente o problema do incidente | Pode simplificar excessivamente a análise investigativa |
+| Format | Controla bem a estrutura final do postmortem | Não incentiva explicitamente comparação entre hipóteses |
+
+#### O que se ganharia com R-T-F
+
+- Prompt mais curto e objetivo;
+- Estrutura simples e fácil de manter;
+- Boa padronização do formato da resposta.
+
+#### O que se perderia com R-T-F
+
+- Menor profundidade analítica;
+- Menor capacidade de organizar contexto complexo;
+- Menos clareza na comparação entre rollback e scaling;
+- Menos direcionamento investigativo baseado em evidências.
+
+**Conclusão:**  
+R-T-F seria eficiente para pedir um postmortem formatado, mas menos adequado para um incidente crítico com múltiplos sinais técnicos e necessidade de decisão rápida baseada em correlação de eventos.
+
+---
+
+### Comparação com R-I-S-E
+
+O framework **R-I-S-E** também seria um candidato forte.
+
+| Critério | Ganho | Perda |
+|---|---|---|
+| Role | Especialização operacional muito clara | Similar ao C-A-R-E |
+| Input | Excelente para listar métricas, logs e estado do ambiente | Menor foco em análise executiva final |
+| Steps | Muito forte para troubleshooting procedural | Pode transformar a saída em runbook |
+| Expectation | Define bem o formato esperado | Menos foco em comparação estratégica |
+
+#### O que se ganharia com R-I-S-E
+
+- Excelente organização do processo investigativo;
+- Muito forte para troubleshooting operacional;
+- Melhor estrutura para análise passo a passo;
+- Maior foco procedural.
+
+#### O que se perderia com R-I-S-E
+
+- O resultado poderia ficar excessivamente operacional;
+- Menor objetividade executiva para Doc Brown;
+- Tendência a produzir um runbook em vez de um postmortem analítico;
+- Menor foco em recomendação estratégica entre rollback e scaling.
+
+**Conclusão:**  
+R-I-S-E seria ideal para criar um runbook de investigação do incidente, mas a Questão 08 pede principalmente uma análise técnica decisória e um postmortem executivo. Por isso, C-A-R-E se encaixa melhor.
+
+---
+
+### Conclusão da escolha
+
+O framework **C-A-R-E** foi escolhido porque oferece o melhor equilíbrio entre:
+
+- Contexto técnico detalhado;
+- Capacidade analítica;
+- Estruturação clara do resultado;
+- Comparação entre hipóteses;
+- Apoio à decisão executiva rápida;
+- Produção de um postmortem técnico consistente.
+
+Neste cenário, a justificativa é central, pois o prompt precisa orientar a IA a transformar múltiplos sinais técnicos em uma recomendação operacional confiável para Doc Brown decidir entre rollback imediato ou scaling emergencial. :contentReference[oaicite:0]{index=0}
